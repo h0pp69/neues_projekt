@@ -1,0 +1,387 @@
+{
+	// Place your TiaCodeGenerator workspace snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+	"Generator: Python function for SCL part":{
+		"scope": "python",
+		"description": "Function for Generator-Tag",
+		"prefix": "gen_func_scl",
+		"body": [
+			"# ${1:Comment}",
+			"def ${TM_FILENAME_BASE}_${2:function_name}(block:TiaBlock, config:dict, local:dict, tia_data:GeneratorData, variables:TiaVariables, todo:GeneratorTodoList, library:TiaLibraries, content_part:str, preparation:dict):",
+			"\t${3:pass}"
+		]
+	},
+    "Generator: Python function for XML part":{
+		"scope": "python",
+		"description": "Function for Generator-Tag",
+		"prefix": "gen_func_xml",
+		"body": [
+			"# ${1:Comment}",
+			"def ${TM_FILENAME_BASE}_${2:function_name}(block:TiaBlock, config:dict, local:dict, tia_data:GeneratorData, variables:TiaVariables, todo:GeneratorTodoList, library:TiaLibraries, network:TiaNetwork):",
+			"\t${3:pass}"
+		]
+	},
+	"Generator: Content Tag [[[":{
+		"scope": "siemensscl",
+		"description": "Generator Content-Tag Function",
+		"prefix": "gen_tag_content",
+		"body": [
+			"(* [[[${TM_FILENAME_BASE}_${1:function_name}]]] *)",
+			"${2:${TM_SELECTED_TEXT:${CLIPBOARD}}}",
+			"(* [[[END *)"
+		]
+	},
+	"Generator: Oneline Tag {{{":{
+		"scope": "siemensscl,xml",
+		"description": "Generator Content-Tag Function",
+		"prefix": "gen_tag_oneline",
+		"body": [
+			"{{{ ${TM_FILENAME_BASE}_${1:function_name} }}}",
+		]
+	},
+	"Generator: request source (file or folder)":{
+		"scope": "python",
+		"description": "Request Files or Folders from FileSystem (Sources Folder)",
+		"prefix": "gen_request_source",
+		"body": "local['require'].append(${1:path})"
+	},
+	"Generator: request library": {
+		"scope": "python",
+		"description": "Request a library from generator (library file must be in generator sources folder)",
+		"prefix": "gen_request_tia_library",
+		"body": [
+			"library.require('${1:LTW_Software}', folders=[",
+			"\t'_Bibliothek-SPS\\Allgemein'",
+			"\t'_Bibliothek-SPS\\RBG'",
+			"])"		
+		]
+	},
+	"Generator: request copy template library": {
+		"scope": "python",
+		"description": "Request a copy template from generator (library file must be in generator sources folder)",
+		"prefix": "gen_request_tia_copy_template",
+		"body": [
+			"library.copy_from('${1:LTW_Software}', folders=[",
+			"\t'SPS\\Programmbausteine\\RBG'",
+			"])"		
+		]
+	},
+	"Generator: add tags to vartables":{
+		"scope": "python",
+		"description": "Add a Tag to a specific tagtable",
+		"prefix": "gen_add_tags",
+		"body": [
+			"variables.add(",
+			"    vartablename='${1}',",
+			"    variablename='${2}',",
+			"    value=${3:None},",
+			"    address=${4:None},",
+			"    options=${5:{}},",
+			"    vartype='${6|Konstanten,EinAusgänge|}',",
+			"    datatype=${7:None},",
+			"    comment='${8}',",
+			"    subfolder='${9}'",
+			")"
+		]
+	},
+	"Generator: add block variable":{
+		"scope": "python",
+		"description": "Add a variable to a block's interface",
+		"prefix": "gen_add_variable",
+		"body": [
+			"createVar(block, VAR_TYPE.${1:STATIC}, nodes={",
+			"\t'${2:varname}': createNode(node_type=${3:datatype}, comment='${4}'),",
+			"})"
+		]
+	},
+	"Generator Document SCL":{
+		"scope": "python",
+		"description": "Prepare a Generator Document",
+		"prefix": "gen_init_scl",
+		"body": [
+			"# generator imports",
+			"from lib.scriptHelperScl import createNode, createVar, VAR_TYPE, VAR_OPTIONS",
+			"from lib.TIA.GsdmlDeviceMap import DEVICE_TYPE, MANUFACTURER",
+			"from lib.Generator import TiaBlock, TiaVariables, GeneratorTodoList, GeneratorData",
+			"from lib.TIA import TiaLibraries",
+			"",
+			"${3:gen_func_scl}"
+		]
+	},
+	"Generator Document XML":{
+		"scope": "python",
+		"description": "Prepare a Generator Document",
+		"prefix": "gen_init_xml",
+		"body": [
+			"# generator imports",
+			"from lib.scriptHelperXml import createNode, createVar, connectParts, createCallPart, createAccessPart, createNode, createPartConnection, createPartPart, loadBasicSafetyNodes, createMovePart",
+			"from lib.scriptHelperXml import VAR_TYPE, ACCESS_TYPE, PART_PART, VAR_OPTIONS",
+			"from lib.TIA.GsdmlDeviceMap import DEVICE_TYPE, MANUFACTURER",
+			"from lib.Generator import TiaNetwork, TiaBlock, TiaVariables, GeneratorTodoList, GeneratorData",
+			"from lib.TIA import TiaLibraries",
+			"",
+			"${3:gen_func_xml}"
+		]
+	},
+	"Generator: XML Block Structure":{
+		"scope": "xml",
+		"description": "XML Structure for FUP Source",
+		"prefix": "gen_xml_structure_block",
+		"body": [
+			"<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+			"<Document>",
+			"  <Engineering version=\"${1|V17,V15.1|}\" />",
+			"  <DocumentInfo>",
+			"    <Created>2022-03-29T08:33:50.7548832Z</Created>",
+			"    <ExportSetting>WithDefaults</ExportSetting>",
+			"    <InstalledProducts>",
+			"      <Product>",
+			"        <DisplayName>Totally Integrated Automation Portal</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </Product>",
+			"      <OptionPackage>",
+			"        <DisplayName>TIA Portal Openness</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <Product>",
+			"        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>",
+			"        <DisplayVersion>V15.1 Update3</DisplayVersion>",
+			"      </Product>",
+			"      <OptionPackage>",
+			"        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P</DisplayName>",
+			"        <DisplayVersion>V15.1 Update3</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <OptionPackage>",
+			"        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>",
+			"        <DisplayVersion>V15.1 Update3</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <Product>",
+			"        <DisplayName>STEP 7 Professional</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </Product>",
+			"      <OptionPackage>",
+			"        <DisplayName>STEP 7 Safety</DisplayName>",
+			"        <DisplayVersion>V15.1</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <Product>",
+			"        <DisplayName>WinCC Advanced</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </Product>",
+			"    </InstalledProducts>",
+			"  </DocumentInfo>",
+			"  <SW.Blocks.${2|FB,FC,OB|} ID=\"0\">",
+			"    <AttributeList>",
+			"      <AutoNumber>true</AutoNumber>",
+			"      <HeaderAuthor />",
+			"      <HeaderFamily />",
+			"      <HeaderName />",
+			"      <HeaderVersion>0.1</HeaderVersion>",
+			"      <Interface><Sections xmlns=\"http://www.siemens.com/automation/Openness/SW/Interface/v3\">",
+			"  <Section Name=\"Input\" />",
+			"  <Section Name=\"Output\" />",
+			"  <Section Name=\"InOut\" />",
+			"  <Section Name=\"Static\" />",
+			"  <Section Name=\"Temp\" />",
+			"  <Section Name=\"Constant\" />",
+			"</Sections></Interface>",
+			"      <IsIECCheckEnabled>true</IsIECCheckEnabled>",
+			"      <MemoryLayout>Optimized</MemoryLayout>",
+			"      <Name>${3:${TM_FILENAME_BASE}}</Name>",
+			"      <Number>131</Number>",
+			"      <ProgrammingLanguage>F_FBD</ProgrammingLanguage>",
+			"      <UDABlockProperties />",
+			"      <UDAEnableTagReadback>false</UDAEnableTagReadback>",
+			"    </AttributeList>",
+			"    <ObjectList>",
+			"      <MultilingualText ID=\"1\" CompositionName=\"Comment\">",
+			"        <ObjectList>",
+			"          <MultilingualTextItem ID=\"2\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>de-DE</Culture>",
+			"              <Text>{{{${5:${TM_FILENAME_BASE}}}}}</Text>",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"          <MultilingualTextItem ID=\"3\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>en-GB</Culture>",
+			"              <Text />",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"        </ObjectList>",
+			"      </MultilingualText>",
+			"      <MultilingualText ID=\"4\" CompositionName=\"Title\">",
+			"        <ObjectList>",
+			"          <MultilingualTextItem ID=\"5\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>de-DE</Culture>",
+			"              <Text>${3:Name}</Text>",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"          <MultilingualTextItem ID=\"6\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>en-GB</Culture>",
+			"              <Text />",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"        </ObjectList>",
+			"      </MultilingualText>",
+			"    </ObjectList>",
+			"  </SW.Blocks.${2|FB,FC,OB|}>",
+			"</Document>"
+		]
+	},
+	"Generator: XML Datablock Structure":{
+		"scope": "xml",
+		"description": "XML Structure for FUP Source",
+		"prefix": "gen_xml_structure_datablock",
+		"body": [
+			"<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+			"<Document>",
+			"  <Engineering version=\"${1|V17,V15.1|}\" />",
+			"  <DocumentInfo>",
+			"    <Created>2022-03-29T08:33:50.7548832Z</Created>",
+			"    <ExportSetting>WithDefaults</ExportSetting>",
+			"    <InstalledProducts>",
+			"      <Product>",
+			"        <DisplayName>Totally Integrated Automation Portal</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </Product>",
+			"      <OptionPackage>",
+			"        <DisplayName>TIA Portal Openness</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <Product>",
+			"        <DisplayName>SINAMICS Startdrive Advanced</DisplayName>",
+			"        <DisplayVersion>V15.1 Update3</DisplayVersion>",
+			"      </Product>",
+			"      <OptionPackage>",
+			"        <DisplayName>SINAMICS Startdrive G110M, G120, G120C, G120D, G120P</DisplayName>",
+			"        <DisplayVersion>V15.1 Update3</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <OptionPackage>",
+			"        <DisplayName>SINAMICS Startdrive G130, G150, S120, S150, SINAMICS MV, S210</DisplayName>",
+			"        <DisplayVersion>V15.1 Update3</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <Product>",
+			"        <DisplayName>STEP 7 Professional</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </Product>",
+			"      <OptionPackage>",
+			"        <DisplayName>STEP 7 Safety</DisplayName>",
+			"        <DisplayVersion>V15.1</DisplayVersion>",
+			"      </OptionPackage>",
+			"      <Product>",
+			"        <DisplayName>WinCC Advanced</DisplayName>",
+			"        <DisplayVersion>V15.1 Update 5</DisplayVersion>",
+			"      </Product>",
+			"    </InstalledProducts>",
+			"  </DocumentInfo>",
+			"  <SW.Blocks.${2|GlobalDB|} ID=\"0\">",
+			"    <AttributeList>",
+			"      <AutoNumber>true</AutoNumber>",
+			"      <HeaderAuthor />",
+			"      <HeaderFamily />",
+			"      <HeaderName />",
+			"      <HeaderVersion>0.1</HeaderVersion>",
+			"      <Interface>",
+            "          <Sections xmlns=\"http://www.siemens.com/automation/Openness/SW/Interface/v3\">",
+			"              <Section Name=\"Static\" />",
+			"          </Sections>",
+            "      </Interface>",
+			"      <MemoryLayout>Optimized</MemoryLayout>",
+			"      <Name>${3:${TM_FILENAME_BASE}}</Name>",
+			"      <Number>131</Number>",
+			"      <ProgrammingLanguage>${4|DB,F_DB|}</ProgrammingLanguage>",
+			"    </AttributeList>",
+			"    <ObjectList>",
+			"      <MultilingualText ID=\"1\" CompositionName=\"Comment\">",
+			"        <ObjectList>",
+			"          <MultilingualTextItem ID=\"2\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>de-DE</Culture>",
+			"              <Text>{{{${5:${TM_FILENAME_BASE}}}}}</Text>",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"          <MultilingualTextItem ID=\"3\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>en-GB</Culture>",
+			"              <Text />",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"        </ObjectList>",
+			"      </MultilingualText>",
+			"      <MultilingualText ID=\"4\" CompositionName=\"Title\">",
+			"        <ObjectList>",
+			"          <MultilingualTextItem ID=\"5\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>de-DE</Culture>",
+			"              <Text>${3:Name}</Text>",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"          <MultilingualTextItem ID=\"6\" CompositionName=\"Items\">",
+			"            <AttributeList>",
+			"              <Culture>en-GB</Culture>",
+			"              <Text />",
+			"            </AttributeList>",
+			"          </MultilingualTextItem>",
+			"        </ObjectList>",
+			"      </MultilingualText>",
+			"    </ObjectList>",
+			"  </SW.Blocks.${2|GlobalDB|}>",
+			"</Document>"
+		]
+	},
+	"Generator: XML Call Part":{
+		"scope": "python",
+		"description": "Generate Function Call",
+		"prefix": "gen_xml_create_call",
+		"body": [
+			"cp = createCallPart('${1:fcfXXXX}',${2| , call_instance='${3:fbfXXXXXXX}'|} con_in={",
+			"    '${4:iXXXXX}': ${5|gen_xml_create_access_part,gen_xml_create_part_connection|}",
+			"    'iUeberbrueckung': createAccessPart('FALSE', ACCESS_TYPE.TYPED_CONSTANT),",
+			"    'iPulsQuittierung': reset(),",
+			"    'iWs': createPartConnection(",
+			"        con_in=[createAccessPart('dbfFtRcvDp.SUBS_ON'), createAccessPart('dbfFtRcvDp.ERROR')],",
+			"        negate=True,",
+			"        part_type=PART_PART.AND",
+			"    ),",
+			"    'ioSicherheitseinrichtung': createAccessPart('dbfF.ftNh')",
+			"})",
+			"block.code['networks'].append(TiaNetwork(f'${X###########X}', parts=[cp]))"
+		]
+	},
+	"Generator: XML Access Part": {
+		"scope": "python",
+		"description": "Generate Access Part",
+		"prefix": "gen_xml_create_access_part",
+		"body": [
+			"createAccessPart(${1:Name},${2| , ACCESS_TYPE.BLOCK_VAR, ACCESS_TYPE.GLOBAL_VAR, ACCESS_TYPE.TYPED_CONSTANT, ACCESS_TYPE.GLOBAL_CONSTANT, ACCESS_TYPE.BLOCK_CONSTANT, ACCESS_TYPE.LABEL|})"
+		]
+	},
+	"Generator: XML Part Connection":{
+		"scope": "python",
+		"description": "Generate Part Connection",
+		"prefix": "gen_xml_create_part_connection",
+		"body": [
+			"createPartConnection(",
+			"    con_in=[${1:gen_xml_create_access_part}],",
+			"    negate=True,",
+			"    part_type=PART_PART.AND",
+			"),"
+		]
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../../../../Program Files/LTW/TIAHelper/TIAGenerator_V2_0_6"
+		}
+	],
+    "settings": {
+        "search.followSymlinks": false
+    }
+}

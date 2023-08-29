@@ -1,0 +1,33 @@
+{
+
+    // USED GENERATOR VERSION
+    "python.defaultInterpreterPath": "C:\\Program Files\\LTW\\TIAHelper\\TIAGenerator_V2_0_6\\.venv\\Scripts\\python.exe",
+    "python.analysis.extraPaths": ["C:\\Program Files\\LTW\\TIAHelper\\TIAGenerator_V2_0_6"],
+
+    // VSCode Specific VALUES --------------------------------------------------------------------------------------------------------------
+    "python.testing.pytestArgs": [
+        "."
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.nosetestsEnabled": false,
+    "python.testing.pytestEnabled": true,
+
+    "autoDocstring.docstringFormat":"google",
+
+    "editor.autoIndent": "keep",
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+
+    "search.exclude": {
+        "_1_TiaExchange/**": true,
+        "**/UnitTests/**": true,
+        "log.log": true,
+        ".venv/**": true,
+        ".usr/**": true,
+        ".vscode/**": true
+    },
+    "search.useIgnoreFiles": false,
+    "search.followSymlinks": false,
+
+    "diffEditor.ignoreTrimWhitespace": false
+}

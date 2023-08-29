@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Install Package LTW",
+            "type": "shell",
+            "command": "${command:python.interpreterPath}",
+            "args": ["-m", "pip", "install", 
+                "--trusted-host", "pypi.org", 
+                "--trusted-host", "files.pythonhosted.org",
+                "${input:package}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Deploy TIA Code Generator",
+            "type": "shell",
+            "command": "py .\\lib\\deploy.py",
+            "problemMatcher": []
+        },
+        {
+            "label": "Update Tia Helper to newest",
+            "type": "shell",
+            "command": "py .\\library\\TiaHelper\\get_newest.py",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "package",
+            "description": "Package:",
+            "type": "promptString"
+        }
+    ]
+}
